@@ -4,12 +4,7 @@ import { useQuery, type UseMutationResult } from "@tanstack/react-query";
 
 type UpdatePayload<T> = Partial<T> & { id: number };
 
-type CreateMutation<T> = Pick<
-    UseMutationResult<unknown, unknown, T>,
-    'mutate' | 'isPending' | 'isError' | 'isSuccess' | 'error'
->;
-
-type UpdateMutation<T> = Pick<
+type MutationSubset<T> = Pick<
     UseMutationResult<unknown, unknown, T>,
     'mutate' | 'isPending' | 'isError' | 'isSuccess' | 'error'
 >;
@@ -18,8 +13,8 @@ export type UseFormControllerProps<
     TForm extends FieldValues,
     TPayload = TForm
 > = {
-    createMutation: CreateMutation<TPayload>;
-    updateMutation: UpdateMutation<UpdatePayload<TPayload>>;
+    createMutation: MutationSubset<TPayload>;
+    updateMutation: MutationSubset<UpdatePayload<TPayload>>;
     formDataToPayload?: (data: TForm) => TPayload;
     editQueryKey: (id: number) => unknown[];
     editQueryFn: (id: number) => Promise<TForm | undefined>;
@@ -117,7 +112,7 @@ export default function useFormController<
     };
 
     useEffect(() => {
-        const handleMutationStates = (mutation: any, actionType: string) => {
+        const handleMutationStates = (mutation: MutationSubset<any>, actionType: string) => {
             if (mutation.isPending) {
                 setIsLoading(true);
                 setError(null);
@@ -125,9 +120,12 @@ export default function useFormController<
             } else {
                 setIsLoading(false);
             }
-
             if (mutation.isError) {
-                setError(mutation.error?.message || `failed to ${actionType}`);
+                const message = mutation.error instanceof Error 
+                    ? mutation.error.message 
+                    : `failed to ${actionType}`;
+
+                setError(message);
             }
 
             if (mutation.isSuccess) {
