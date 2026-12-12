@@ -37,6 +37,12 @@ Update this file whenever the current phase, active feature, or implementation s
   - Build and TypeScript compilation pass with zero errors
   - No changes to `DataCard` or training card design
 
+- **Roadly feedback widget**
+  - Added `features/feedback/components/RoadlyWidget` — loads the Roadly script once and calls `Roadly.init` with the signed-in user
+  - Rendered in `Dashboard`, so it only appears on authenticated pages
+  - Configured via `VITE_ROADLY_WIDGET_URL` and `VITE_ROADLY_WIDGET_KEY`; renders nothing if either is missing
+  - Identifies the user with a token signed by the API (`GET /roadly/token`); the Roadly secret never reaches the frontend
+
 ## In Progress
 
 - None.
@@ -54,6 +60,7 @@ Update this file whenever the current phase, active feature, or implementation s
 - `ExerciseCard` is isolated — does NOT modify `DataCard` or any shared list components.
 - Responsive grid uses CSS container queries (`containerType: 'inline-size'`) so column count responds to the card's rendered width within the sidebar layout, not the viewport width.
 - `ExerciseDetailsModal` is rendered inside `ExercisesManager` (not `ExercisesCard`) to keep modal state co-located with other modal state (form modal).
+- Roadly widget is loaded as an external script at runtime (not an npm dependency or federated remote); it has no `destroy()`, so it is initialised once per container and skips repeat calls.
 
 ## Session Notes
 

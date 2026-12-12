@@ -50,6 +50,8 @@ export default defineConfig(({ mode }) => {
     },
 
     server: {
+      port: 5180,
+      strictPort: true,
       proxy: {
         '/api': {
           target: apiUrl,
@@ -57,6 +59,11 @@ export default defineConfig(({ mode }) => {
           rewrite: (path) => path.replace(/^\/api/, ''),
         }
       },
+    },
+
+    preview: {
+      port: 5180,
+      strictPort: true,
     },
 
     test: {
