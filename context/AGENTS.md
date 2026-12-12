@@ -35,7 +35,7 @@ Create a `.env` file before starting the dev server:
 ```env
 VITE_API_URL=https://gym-planner-api-production.up.railway.app/
 VITE_TRAINING_SESSIONS_REMOTE_URL=http://localhost:5001
-CYPRESS_BASE_URL=http://localhost:5173
+CYPRESS_BASE_URL=http://localhost:5180
 ```
 
 Both `VITE_API_URL` and `VITE_TRAINING_SESSIONS_REMOTE_URL` are required — `vite.config.ts` throws at startup if either is missing.
